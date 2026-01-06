@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toggle Sidebar</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/CSS/TS.css">
+</head>
+
+<body class="dark">
+
+    <nav class="menu">
+        <div class="actionBar">
+            <div>
+                <button id="menuBtn" type="button" aria-label="Abrir menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h3 class="menuText">Dashboard</h3>
+            </div>
+        </div>
+
+        <ul class="optionsBar">
+            <li class="menuItem">
+                <a href="#" class="menuOption">
+                    <i class="fa-solid fa-house"></i>
+                    <span class="menuText">Home</span>
+                </a>
+            </li>
+
+            <li class="menuBreak">
+                <hr>
+            </li>
+
+            <li class="menuItem">
+                <button type="button" class="menuOption">
+                    <i class="fa-solid fa-shopping-bag"></i>
+                    <span class="menuText">Order Manager</span>
+                </button>
+            </li>
+
+            <li class="menuItem">
+                <button type="button" class="menuOption">
+                    <i class="fa-solid fa-tag"></i>
+                    <span class="menuText">Product Manager</span>
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <script src="/JS/TS.js"></script>
+
+</body>
+
+</html>

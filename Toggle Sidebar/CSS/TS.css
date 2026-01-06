@@ -1,0 +1,357 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+}
+
+body.dark {
+    --bg-black100: #ffffff;
+    --bg-black50: #000000;
+    --bg-black20: #eef0f4;
+}
+
+.menu {
+    width: 60px;
+    height: 600px;
+    background-color: var(--bg-black50);
+    margin: 20px;
+    border-radius: 0.8rem;
+    transition: width 0.3s ease;
+    overflow: hidden;
+}
+
+.menu.open {
+    width: 250px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: var(--bg-black100);
+}
+
+.actionBar {
+    width: 100%;
+    height: 60px;
+    padding: 0.5rem;
+}
+
+.actionBar div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.actionBar button {
+    background-color: transparent;
+    border: none;
+    color: var(--bg-black100);
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    border-radius: 0.5rem;
+}
+
+.actionBar button:hover {
+    background-color: rgb(132, 0, 255);
+}
+
+.optionsBar {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menuItem {
+    padding: 0.5rem;
+}
+
+.menuOption {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--bg-black100);
+    background: none;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.menuOption:hover {
+    background-color: rgb(132, 0, 255);
+    border-radius: 0.5rem;
+}
+
+.menuOption i {
+    font-size: 1.2rem;
+    width: 30px;
+    text-align: center;
+}
+
+.menuText {
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+.menuBreak hr {
+    border: 0;
+    border-top: 1px solid var(--bg-black20);
+}
+
+@media (max-width: 768px) {
+    .menu {
+        position: absolute;
+        height: calc(100% - 40px);
+        z-index: 10;
+    }
+}
+
+@media (max-width: 480px) {
+    .actionBar button {
+        width: 30px;
+        height: 30px;
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu.open {
+        width: 200px;
+    }
+}
+
+@media (max-width: 320px) {
+    .menu.open {
+        width: 150px;
+    }
+}
+
+.menuItem:last-child .menuOption {
+    margin-bottom: 1rem;
+}
+
+.menuItem:first-child .menuOption {
+    margin-top: 1rem;
+}
+
+.menuOption:focus {
+    outline: 2px solid rgb(132, 0, 255);
+    outline-offset: 2px;
+}
+
+.menuOption:active {
+    background-color: rgb(102, 0, 204);
+}
+
+.menuText {
+    transition: opacity 0.3s ease;
+}
+
+.menu:not(.open) .menuText {
+    opacity: 0;
+}
+
+.menuOption i {
+    transition: transform 0.3s ease;
+}
+
+.menu.open .menuOption i {
+    transform: rotate(0deg);
+}
+
+.menu:not(.open) .menuOption i {
+    transform: rotate(-90deg);
+}
+
+.menuItem {
+    margin: 0.2rem 0;
+}
+
+.menuOption {
+    font-size: 1rem;
+}
+
+.menuOption:hover i {
+    color: #ffffff;
+}
+
+.menuOption:active i {
+    color: #cccccc;
+}
+
+.menuBreak {
+    margin: 0.5rem 0;
+}
+
+.menuBreak hr {
+    margin: 0;
+}
+
+.menuOption .badge {
+    background-color: red;
+    color: white;
+    border-radius: 50%;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.8rem;
+    margin-left: auto;
+}
+
+.menuOption .badge.hidden {
+    display: none;
+}
+
+.menuOption .badge.visible {
+    display: inline-block;
+}
+
+.menuOption .badge.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.menuOption.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.menuOption.disabled:hover {
+    background-color: transparent;
+}
+
+.menuOption.disabled i {
+    color: gray;
+}
+
+.menuOption.disabled .menuText {
+    color: gray;
+}
+
+.menuOption .submenu {
+    display: none;
+    list-style: none;
+    padding-left: 1.5rem;
+    margin: 0;
+}
+
+.menuOption.expanded .submenu {
+    display: block;
+}
+
+.menuOption .submenu .menuOption {
+    padding: 0.3rem 0;
+    font-size: 0.9rem;
+}
+
+.menuOption .submenu .menuOption i {
+    font-size: 1rem;
+    width: 25px;
+}
+
+.menuOption .submenu .menuText {
+    font-size: 0.9rem;
+}
+
+.menuOption .submenu .menuOption:hover {
+    background-color: rgb(112, 0, 215);
+}
+
+.menuOption .submenu .menuOption:active {
+    background-color: rgb(82, 0, 155);
+}
+
+.menuOption .submenu .menuOption.disabled:hover {
+    background-color: transparent;
+}
+
+.menuOption .submenu .menuOption.disabled i {
+    color: gray;
+}
+
+.menuOption .submenu .menuOption.disabled .menuText {
+    color: gray;
+}
+
+.menuOption .arrow {
+    margin-left: auto;
+    transition: transform 0.3s ease;
+}
+
+.menuOption.expanded .arrow {
+    transform: rotate(90deg);
+}
+
+.menuOption:not(.expanded) .arrow {
+    transform: rotate(0deg);
+}
+
+.menuOption .arrow i {
+    font-size: 1rem;
+}
+
+.menuOption .arrow i:hover {
+    color: #ffffff;
+}
+
+.menuOption .arrow i:active {
+    color: #cccccc;
+}
+
+.menuOption .arrow.disabled i {
+    color: gray;
+}
+
+.menuOption .arrow.disabled i:hover {
+    color: gray;
+}
+
+.menuOption .arrow.disabled i:active {
+    color: gray;
+}
+
+.menuOption .submenu .badge {
+    margin-left: auto;
+}
+
+.menuOption .submenu .badge.hidden {
+    display: none;
+}
+
+.menuOption .submenu .badge.visible {
+    display: inline-block;
+}
+
+.menuOption .submenu .badge.pulse {
+    animation: pulse 2s infinite;
+}
+
+.menuOption .submenu .menuOption .badge {
+    margin-left: auto;
+}
+
+.menuOption .submenu .menuOption .badge.hidden {
+    display: none;
+}
+
+.menuOption .submenu .menuOption .badge.visible {
+    display: inline-block;
+}
+
+.menuOption .submenu .menuOption .badge.pulse {
+    animation: pulse 2s infinite;
+}
+
+
